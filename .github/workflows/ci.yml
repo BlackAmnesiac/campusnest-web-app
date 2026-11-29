@@ -1,0 +1,33 @@
+name: CI Frontend
+
+# Se ejecuta en cada push o pull request a main y develop.
+# El despliegue (CD) lo hace Vercel automaticamente cuando llega un commit a main.
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  build:
+    name: Instalar y compilar (Angular)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Compilar para produccion
+        run: npm run build
+
+      # Cuando el proyecto tenga pruebas (*.spec.ts), agregar este paso:
+      # - name: Ejecutar pruebas
+      #   run: npm test -- --watch=false

@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Auth } from '../../core/auth';
 import { Rooms } from '../../core/rooms';
 import { RoomCard } from '../../shared/room-card';
+import { SeekerAssistant } from '../../shared/seeker-assistant';
 
 type Sort = 'm' | 'pa' | 'pd';
 
@@ -11,12 +12,15 @@ const nivel = (m: number) => (m >= 80 ? 'alto' : m >= 60 ? 'medio' : 'bajo');
 
 @Component({
   selector: 'app-buscar',
-  imports: [RouterLink, RoomCard],
+  imports: [RouterLink, RoomCard, SeekerAssistant],
   templateUrl: './buscar.html',
 })
 export class Buscar {
   rooms = inject(Rooms);
   private auth = inject(Auth);
+
+  /** El asistente de búsqueda (US 21) es solo para estudiantes buscadores. */
+  isSeeker = computed(() => this.auth.user()?.role === 'SEEKER');
 
   // Características que devuelve el backend en cada habitación
   services = [
