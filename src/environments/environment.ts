@@ -1,5 +1,4 @@
 export const environment = {
   production: true,
-  // Dirección del backend (Spring Boot). Cuando lo publiquen, cambien esta URL.
-  apiUrl: 'http://localhost:8081/api',
+  apiUrl: 'https://campusnest-web-services.onrender.com/api',
 };
