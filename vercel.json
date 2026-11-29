@@ -1,0 +1,5 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/campusnest-web-application/browser",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

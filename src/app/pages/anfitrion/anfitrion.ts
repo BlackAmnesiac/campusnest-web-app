@@ -5,10 +5,13 @@ import { Chats } from '../../core/chats';
 import { Host } from '../../core/host';
 import { ApplicationDto } from '../../core/models';
 import { APP_STATUS, ROOM_STATUS, VISIT_STATUS } from '../../core/labels';
+import { HostAssistant } from '../../shared/host-assistant';
+
+// feat(anfitrion): agregar indicadores al panel de anfitrion
 
 @Component({
   selector: 'app-anfitrion',
-  imports: [RouterLink, DatePipe],
+  imports: [RouterLink, DatePipe, HostAssistant],
   templateUrl: './anfitrion.html',
 })
 export class Anfitrion {
@@ -24,7 +27,7 @@ export class Anfitrion {
   constructor() {
     this.host.load();
   }
-
+  /** US 02 Mensajes de chat */
   /** Acepta la solicitud, abre la conversación con el estudiante y lleva a Mensajes. */
   accept(a: ApplicationDto) {
     this.host.decideApplication(a.id, 'ACCEPTED', () => {

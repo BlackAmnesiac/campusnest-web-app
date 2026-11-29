@@ -3,9 +3,13 @@ import { apiError } from '../../core/api-error';
 import { Catalog } from '../../core/catalog';
 import { Host } from '../../core/host';
 import { Toast } from '../../core/toast';
+import { HostAssistant } from '../../shared/host-assistant';
+
+// feat(anfitrion): agregar asistente para publicar habitacion
 
 @Component({
   selector: 'app-publicar',
+  imports: [HostAssistant],
   templateUrl: './publicar.html',
 })
 export class Publicar {

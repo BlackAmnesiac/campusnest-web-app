@@ -22,6 +22,9 @@ export interface ListingForm {
   serviceIds: number[];
 }
 
+
+// feat(anfitrion): agregar indicadores al panel de anfitrion
+
 /** Panel del anfitrión: propiedades, solicitudes y visitas. */
 @Injectable({ providedIn: 'root' })
 export class Host {
@@ -75,20 +78,25 @@ export class Host {
       });
   }
 
+  /* Funcion para desactivar y activar el status de la habitacion US08*/
   /** PATCH /api/rooms/{id}/status */
   setStatus(roomId: number, status: string) {
     this.act(this.http.patch<RoomDto>(`${api}/rooms/${roomId}/status`, { status }), 'Estado actualizado');
   }
 
+  // feat(anfitrion): agregar pestaña de solicitudes recibidas con habitos del solicitante
+
   /** PATCH /api/applications/{id}/status (ACCEPTED o REJECTED) */
   decideApplication(id: number, status: string, onOk?: () => void) {
     this.act(this.http.patch(`${api}/applications/${id}/status`, { status }), 'Solicitud actualizada', onOk);
   }
-
+  // Se modifica el estado de la solicitud de una habitacion, ya sea aceptandola o rechazandola. Se hace un PATCH a la API con el id de la solicitud y el nuevo estado.
   /** PATCH /api/visits/{id}/status (APPROVED o REJECTED) */
   decideVisit(id: number, status: string) {
     this.act(this.http.patch(`${api}/visits/${id}/status`, { status }), 'Visita actualizada');
   }
+
+  // feat(anfitrion): agregar asistente para publicar habitacion
 
   /** POST /api/properties -> POST /api/properties/{id}/rooms -> PUT /api/rooms/{id}/services */
   createListing(f: ListingForm): Observable<RoomDto> {

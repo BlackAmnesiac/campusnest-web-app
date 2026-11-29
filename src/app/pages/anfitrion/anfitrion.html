@@ -1,3 +1,6 @@
+<!--feat(anfitrion): agregar pestaña de solicitudes recibidas con habitos del solicitante-->  
+
+
 <div class="wrap page">
   <div class="head-row"><div><h1>Panel de anfitrión</h1><p class="muted">Gestiona tus habitaciones, solicitudes y visitas.</p></div><a class="btn btn-primary" routerLink="/publicar">+ Publicar habitación</a></div>
 
@@ -13,6 +16,10 @@
   }
 
   <div class="tabs">
+    <!-- Contador US18-->
+
+  <!--feat(anfitrion): agregar indicadores al panel de anfitrion-->
+
     <button (click)="tab.set('solic')" [class.on]="tab()==='solic'">Solicitudes @if (host.pendingApplications() > 0) { <span class="badge-n">{{ host.pendingApplications() }}</span> }</button>
     <button (click)="tab.set('pub')" [class.on]="tab()==='pub'">Mis publicaciones</button>
     <button (click)="tab.set('vis')" [class.on]="tab()==='vis'">Visitas</button>
@@ -42,7 +49,7 @@
       }
     </div>
   </div>
-
+  <!-- Controles de estados de HABITACIONES US08-->
   <div class="panel" [hidden]="tab()!=='pub'">
     <div class="table-wrap"><table class="table">
       <thead><tr><th>Habitación</th><th>Precio</th><th>Estado</th><th>Solicitudes</th><th></th></tr></thead>
@@ -67,7 +74,7 @@
         }
       </tbody></table></div>
   </div>
-
+<!-- Visitas propuestas -->
   <div class="panel" [hidden]="tab()!=='vis'">
     <div class="panel-h"><h2>Visitas propuestas</h2></div>
     <div class="list">
@@ -89,3 +96,6 @@
     </div>
   </div>
 </div>
+
+<!-- US 24: asistente de IA para anfitriones -->
+<app-host-assistant (changed)="host.load()" />
