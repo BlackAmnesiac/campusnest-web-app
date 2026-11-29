@@ -7,8 +7,6 @@ import { HostAssistant } from '../../shared/host-assistant';
 
 // feat(anfitrion): agregar asistente para publicar habitacion
 
-// feat(anfitrion): agregar asistente para publicar habitacion
-
 @Component({
   selector: 'app-publicar',
   imports: [HostAssistant],
